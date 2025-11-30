@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Handwriting Reader</title>
+</head>
+<body>
+  <h1>Handwriting Reader</h1>
+  <p>Use the form below to upload a PNG image (28x28 recommended).</p>
+  <form id="f" method="post" action="/images" enctype="application/octet-stream">
+    <input type="file" id="file" name="file" accept="image/*">
+    <button type="button" onclick="upload()">Upload</button>
+  </form>
+  <pre id="out"></pre>
+  <script>
+    async function upload(){
+      const fi = document.getElementById('file');
+      if(!fi.files.length){ alert('Choose a file'); return }
+      const data = await fi.files[0].arrayBuffer();
+      const resp = await fetch('/images', {method:'POST', body: data});
+      const text = await resp.text();
+      document.getElementById('out').innerText = 'Status: '+resp.status+'\n'+text;
+    }
+  </script>
+</body>
+</html>
